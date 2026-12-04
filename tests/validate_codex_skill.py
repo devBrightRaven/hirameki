@@ -438,6 +438,13 @@ def test_language_and_presence_rules_in_both_hosts() -> None:
                      'retain both revision pins', 'first complete JSON page',
                      'no raw-note fallback for clipped output'):
             assert rule in task_view
+        if root == SKILL:
+            for rule in (
+                'Read this reference, Vault `AGENTS.md` and `scripts/TASK_GATE_VERSION` as UTF-8',
+                'Get-Content -LiteralPath <path> -Encoding utf8',
+                'reread that same file with UTF-8 before interpreting it',
+            ):
+                assert rule in task_view, f"Codex task-view read lost encoding guard: {rule}"
         next_entry = (entries / 'next.md').read_text(encoding='utf-8')
         assert 'references/capabilities/tasks.md' in next_entry
         triage_entry = (entries / 'triage.md').read_text(encoding='utf-8')

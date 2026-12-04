@@ -103,8 +103,10 @@ command contract, Codex adapter, workflow smoke tests, local gate, and CI pass.
   test checks exact next, lens and compose bytes in both entrypoint folders.
   HR01's repository-only resume starts from current project authority and
   executes only the verified open step, with no Vault setup or stale handoff.
-  Indexed next requests use the existing task-view reference. Reader tests
-  follow that reference and cover shared paging, revision drift, and uncertainty.
+  Indexed next requests use the existing task-view reference. The Codex adapter
+  guard checks explicit UTF-8 reads and same-file recovery when a read is
+  garbled. Reader tests follow that reference and cover shared paging,
+  revision drift, and uncertainty.
   Exact-ID lookup and explicit restore use their documented read-only gates.
   Both Lens entrypoints apply the same evidence rules to pasted passages or
   retrieved notes. HR02 contrasts a newer draft quote with explicit adoption.

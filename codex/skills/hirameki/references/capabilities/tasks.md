@@ -19,6 +19,11 @@ Input: $ARGUMENTS (optional)
 
 ## Task view (shared step)
 
+Read this reference, Vault `AGENTS.md` and `scripts/TASK_GATE_VERSION` as UTF-8.
+On Windows PowerShell use `Get-Content -LiteralPath <path> -Encoding utf8`.
+If a read is garbled, reread that same file with UTF-8 before interpreting it.
+Do not substitute remembered or guessed text for the contract.
+
 Resolve vault and `{research}` through the umbrella adapter. When `<vault>/<research>/tidy/tasks/index.json` exists, resolve `<HIRAMEKI_TASK_ROOT>` from an explicitly configured machine-local `task_view_root`, otherwise the directory containing the actually loaded Hirameki SKILL.md when it contains the bundled scripts, otherwise the verified source checkout containing this loaded reference. Check that both `scripts/task_view_cli.py` and `scripts/TASK_GATE_VERSION` exist there. Do not use Claude configuration, CLAUDE_PLUGIN_ROOT, a guessed cache path, or a recursive filesystem search. If an explicit root is invalid, report unavailable rather than silently switching roots. A plugin-only payload without these files is not yet wired; report that limitation.
 
 `python3 -X utf8 "<HIRAMEKI_TASK_ROOT>/scripts/task_view_cli.py" --vault <vault> --data <research>/tidy/tasks --gate-version <G> --page-size 20 --offset 0`
