@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.4.0] — 2026-12-31
+
+### Features
+
+- `next` distinguishes a request to read a handoff from a request to resume work. Before resuming, it checks current task status and continues only within the approved scope.
+- `lens` and `compose` can start from a topic and an allowed folder. They use the underlying notes to compare claims or draft the requested work, preserving conflicting evidence and uncertainty.
+- After a successful `triage` summary, users who opt in can receive one brief example from the task. The workflow skips points already covered and keeps the example out of saved drafts.
+
+### Candidate capture
+
+- The bundled writer supports `prepare --create` for a new candidate in an existing, approved folder. It refuses to overwrite a file that appeared after preparation and verifies the saved content.
+- Automatic capture requires explicit standing permission for the destination and content. Saving a candidate grants no permission to adopt a decision or change a rule.
+
 ## [2.3.3] — 2026-10-22
 
 ### Bug Fixes
