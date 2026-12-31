@@ -16,6 +16,20 @@ Published integration links: Hirameki #1 / PR #2, dotcodex PR #7,
 Shikigarasu #2, Akegarasu #13. H3 native/shared source implementation is in
 progress; publication and goal creation do not complete H1–H6.
 
+## 2027-01-01 階段 Goal｜用正在做的事練習判斷（G4／G5／G7）
+
+在一次自然任務中完成原工作與驗收，同一缺口、同一證據最多提案一次；
+收尾只在有價值時給一個能轉用的例子，零強制答題、零額外模型派工。
+沿用[當次改善設計](design.md#當次改善與人的微學習)、
+[提案停止條件](specs/improvement-exchange/spec.md#requirement-stop-repeated-proposals-while-continuing-the-task)
+和[微學習觀察](specs/session-continuity/spec.md#requirement-keep-optional-learning-proportionate-to-useful-work)。
+
+- [x] 本輪規格與隔離反例。OpenSpec 1.14.3 執行 `openspec validate hirameki-workflow-consolidation --strict --no-interactive` 通過。在獨立副本把「同一缺口最多提一次」改成「每份副本都重新提案」仍 exit 0，改用 Case 標題也未報錯。重複加入同名 Requirement 則 exit 1，報 Duplicate requirement。這組對照只驗規格檢查的範圍，供本次對話示範。
+- [x] 微學習分級本機來源與隔離交付。dotcodex 基底 `2a0ab04`，個人指引新增 779 bytes。驗證器與 16 個 Raven 契約測試通過。隔離安裝後，以 Codex CLI 0.180.0 的 `debug prompt-input` 離線核對同一題，舊版零段、新版完整一段。只證明指引進入模型輸入。
+- [x] Hirameki 基底 `b18aa09` 加本機整合稿，兩個 triage 入口在成功摘要後沿用宿主選擇。兩側入口與 Codex 個人指引的新增契約檢查均先失敗再通過。`npm test -- --run` 通過，21 項指令、8 項 smoke、225 項單元測試通過，未提供 R3 大型合成資料跳過 1 項。實際打包後兩個 triage 檔與來源一致。
+- [ ] 在另獲授權的原生對話中逐側驗 SW06 的七個變體。確認靜默、分級、避免重講及主動提問不受限。應有機會但未展現的分支標 NOT-EXERCISED。SW08、AH09 兩分支的提案與回流驗收分開保留，不以新規格重判既有結果。
+- [ ] 核准部署後沿用 G7 觀察窗口。對照同類任務的完成品質、每件成功成本、重工與人工介入，另列學習占比、干擾回饋與後續獨立應用。缺樣本不判有效。
+
 ## Current checkpoint (2026-11-07)
 
 ### 本機續辦與外部等待分流（2026-11-08）

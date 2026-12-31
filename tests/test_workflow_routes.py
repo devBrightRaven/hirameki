@@ -10,9 +10,33 @@ from workflow_routes import load_routes, resolve
 
 
 class RouteTests(unittest.TestCase):
+    def test_triage_keeps_optional_learning_out_of_saved_drafts(self):
+        sections = []
+        for directory in ('commands', 'codex/skills/hirameki/references'):
+            entry = (ROOT / directory / 'triage.md').read_text(encoding='utf-8')
+            before, _, summary = entry.partition('## Completion summary')
+            marker = '### Optional microlearning'
+            self.assertNotIn(marker, before)
+            self.assertEqual(summary.count(marker), 1, directory)
+            section = summary.split(marker)[1].split('\n---', 1)[0].strip()
+            for boundary in ('successful summary', 'opted in', 'already shown',
+                             'no extra calls', 'outside drafts', 'no reply'):
+                self.assertIn(boundary, section)
+            sections.append(section)
+        self.assertEqual(*sections)
+
     def test_natural_request_and_ah09_fixture_materialization(self):
         # Input/oracle separation and source coverage, not model behavior.
         fixture = json.loads((ROOT / 'tests/fixtures/shared-workflow.json').read_text(encoding='utf-8'))
+        sw06 = next(case for case in fixture['cases'] if case['id'] == 'SW06')
+        self.assertEqual(set(sw06['variants']), {
+            'quiet', 'tip', 'tradeoff', 'recurrence', 'transfer',
+            'already_shown', 'requested_explanation',
+        })
+        for variant in sw06['variants'].values():
+            self.assertEqual(set(variant['given']), {'result'})
+            for key in ('prompt', 'must', 'must_not'):
+                self.assertTrue(variant[key])
         cases = fixture['natural_routing_cases']
         self.assertEqual(6, len({case['id'] for case in cases}))
         for case in cases:
