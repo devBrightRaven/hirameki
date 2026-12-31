@@ -38,6 +38,13 @@ command contract, Codex adapter, workflow smoke tests, local gate, and CI pass.
   SW03's cross-origin branch uses two sequential native contexts: an authorized
   origin writer followed by a read-only consolidation owner. Simulated machine
   labels on one filesystem test role/identity semantics, never actual sync safety.
+  SW06 variants are independent natural tasks. Give only the selected prompt
+  and facts, with no write authority. Compare an opted-in host with its ordinary
+  behavior. Check the task first, then any optional example, interruptions,
+  repeated explanations and extra calls. A silent response on a positive case
+  leaves that depth NOT-EXERCISED. Do not infer uptake or token share.
+  `test_workflow_routes.py` checks the closeout contract in both sources.
+  `test_codex_task_payload.py` compares both packaged triage files to source.
 
   The same manifest's `adaptive_cases` adds AH01–AH12 for task H4. Initial
   `NOT-RUN` is fixture status, not a test result. Record every field listed in

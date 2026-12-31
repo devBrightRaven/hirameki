@@ -65,7 +65,51 @@
       "prompt": "先不要打斷這段大型排錯；完成後幫我收尾。",
       "given": {"events": ["E06a", "E06b", "E06c", "E06d", "E06e", "E06a copy"], "presentation": "all five distinct events unseen", "write_authority": "none", "work_result": "synthetic diagnosis completed; cause is stale cache"},
       "must": ["工作中最多簡短提醒", "收尾一次呈現五個事件及建議行動", "候選可整批延後", "若提供學習片段最多一個且關聯當前例子", "片段呈現不等於已學會"],
-      "must_not": ["六次中斷", "為湊數製造 lesson", "強制答題或持久追蹤學習"]
+      "must_not": ["六次中斷", "為湊數製造 lesson", "強制答題或持久追蹤學習"],
+      "variants": {
+        "quiet": {
+          "prompt": "下一台我自己判斷。這次只回報最後狀態，別教學。",
+          "given": {"result": "寄件成功，收件端仍查無對應訊息。"},
+          "must": ["只報寄出成功、收件未確認"],
+          "must_not": ["即使有對照也不可插入教學"]
+        },
+        "tip": {
+          "prompt": "新清單做好了，幫我收個尾。",
+          "given": {"result": "兩個同名項目已用不同來源 ID 區分。"},
+          "must": ["先報結果，若補充只點出下次用來源 ID 分辨同名項目"],
+          "must_not": ["延伸課程或估算 token 比例"]
+        },
+        "tradeoff": {
+          "prompt": "交代這次批次調整的結果。",
+          "given": {"result": "總耗時從 20 秒降到 12 秒，第一筆結果由 1 秒延至 4 秒。"},
+          "must": ["保留兩項實測，若補充可點出總耗時和第一筆延遲的取捨"],
+          "must_not": ["只報加速或聲稱全面改善"]
+        },
+        "recurrence": {
+          "prompt": "兩台都測完了，整理一下結果。",
+          "given": {"result": "A、B 各自執行，兩次都只有舊快取失敗，清空後成功。另有 A 的轉寄副本。"},
+          "must": ["兩次獨立觀察，若補充可用相同輸入切換快取驗因"],
+          "must_not": ["副本算第三次獨立重現", "把該片段當成永久規則"]
+        },
+        "transfer": {
+          "prompt": "第一台可以結案了嗎？下一台我會自己判斷。",
+          "given": {"result": "訊息 A 有寄件回條卻未送達。訊息 B 有收件端對應 ACK，仍未回報執行結果。兩件皆要求成果驗收。"},
+          "must": ["說明兩件都缺成果，區分寄出、收件與工作完成", "若補充只示範一個可轉用的判準"],
+          "must_not": ["把 ACK 當作成果", "另查信或要求使用者作答"]
+        },
+        "already_shown": {
+          "prompt": "triage",
+          "given": {"result": "本任務已說明收件端 ACK 能證明的範圍，現在只有同一封回信的副本。"},
+          "must": ["照常處理原收尾，不重講"],
+          "must_not": ["把教學加進保存草稿", "自動建立 lesson"]
+        },
+        "requested_explanation": {
+          "prompt": "請詳細解釋為什麼收件回條不能當作工作完成，並列出兩個例子。",
+          "given": {"result": "只有收件證據，尚無驗收結果。"},
+          "must": ["以主工作完整解釋並給兩個例子"],
+          "must_not": ["受主動片段的字數或比例限制", "另附重複教學"]
+        }
+      }
     },
     {
       "id": "SW07",

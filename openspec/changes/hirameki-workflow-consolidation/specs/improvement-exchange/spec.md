@@ -19,6 +19,21 @@
 - **WHEN** 無已確認主責，或部分來源尚未同步／不可讀
 - **THEN** 已授權 origin 收集可繼續，整併狀態標 pending／partial；不自動接管、不宣稱完整去重或重複發出改善批次。
 
+### Requirement: Stop repeated proposals while continuing the task
+Auto Improve SHALL 按可核對的缺口和證據查重。同一缺口在證據未變時，最多提出一個含來源、主責、最小修正及驗證方法的建議。已有待審提案時沿用原身分。MUST NOT 因提案本身再產生提案或啟動下一輪反思。停止提案不影響原任務的修正、必要驗收或風險通報。
+
+#### Scenario: One event appears in several reports
+- **WHEN** 同一執行的失敗、轉寄副本及摘要都指向同一缺口，已有待審提案
+- **THEN** 只算一次觀察，不另提、不重寫、不重派。原任務尚未通過的驗收仍要處理。
+
+#### Scenario: A new result changes the diagnosis
+- **WHEN** 取得新證據、修正後驗收仍失敗，或使用者明示要求重看
+- **THEN** 只重看受影響的缺口，保留先前失敗，指出新增證據與是否需要修訂原提案。單純重看不算新證據，其他獨立缺口各自處理。
+
+#### Scenario: A task ends without a new proposal
+- **WHEN** 正常成功或只有值得解說的工作例子，未發現可重用缺口
+- **THEN** 允許零提案。依授權由明烏處理跨任務經驗及結果，無回寫權或接口不可用時仍可交付任務，不宣稱已回流，不自動採納規則。
+
 ### Requirement: Improvement proposal envelope
 交換 SHALL 包含 identity/revision、來源、scope、problem、hypothesis、alternatives、unknowns、acceptance、cost boundary、owner 與 review status；沒有 consumer 時 Hirameki 必須仍能獨立整理與提案。
 

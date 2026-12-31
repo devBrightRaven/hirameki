@@ -373,6 +373,14 @@ Triage done: wrap {✓ saved | – skipped | · 未提} / journal {✓ saved | �
 
 `未提` means the gap check did not propose it; `skipped` means the user declined a proposed draft.
 
+### Optional microlearning
+
+Only after a successful summary, if the user or host has opted in, follow
+its depth and quiet settings. Skip a point already shown in this task.
+Use one verified example from the work, with no extra calls and no reply
+required. Keep it outside drafts, receipts and lesson proposals. Never
+infer mastery or start another workflow from it.
+
 ---
 
 ## Rules
