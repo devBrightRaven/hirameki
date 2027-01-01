@@ -37,6 +37,23 @@
 - **WHEN** 後續工作中有可定位的概念應用結果
 - **THEN** 將其視為應用證據候選，保留結果與限制，依既有保存 gate 提追加；不推論全面掌握。
 
+### Requirement: Attribute the use of a judgment to its source
+評估人的學習時 SHALL 分辨提示出現、本人自述、在協助下使用、後續自行提出判準及能辨認例外。
+依原任務可查證的先後與結果判斷，無法確認由誰提出時保持未知。MUST NOT 要求人為此答題、教導系統、評分、補日誌或停用輔具。
+使用者提出反例可幫助系統進步，不據此推定人剛學會該判準。自然收尾的可選回顧與微學習共用一次上限，靜默時兩者都略過。使用者主動提問仍照常回答。
+
+#### Scenario: The assistant already supplied the distinction
+- **WHEN** 助手已指出兩份報告只是同一次執行的副本，使用者接著同意
+- **THEN** 可報提示已出現。單純同意不能證明獨立應用、可跨情境使用或同意永久採用。
+
+#### Scenario: A later task changes the conditions
+- **WHEN** 先前例子說明轉寄副本只算一次。在後續另一情境，人先指出兩次獨立量測即使讀值相同也應分開計算，並有來源支持
+- **THEN** 可報這一次自行辨認適用界線及其結果。保留既有知識等其他解釋，不據此推論全面掌握或歸因於先前提示。
+
+#### Scenario: No natural opportunity for a follow-up
+- **WHEN** 沒有後續相似工作、使用者拒絕回顧或資料不在授權範圍
+- **THEN** 學習效果為未知，原任務照原本條件驗收。不追問、不補課、不回查其他對話或專案。
+
 ### Requirement: Keep optional learning proportionate to useful work
 主動微學習 SHALL 優先重用已取得的證據，讓使用者看見一個可轉用的判斷方法。1%–10% 僅供試用觀察，允許零次。MUST NOT 為湊比例追加呼叫、壓縮必要驗證、要求回覆，或把人的學習紀錄當成 Agent 改善候選。
 
@@ -92,6 +109,26 @@ next SHALL 依相關 handoff、明示決策及實際結果判定待辦；頻率�
 #### Scenario: Incomplete evidence
 - **WHEN** 只有檔案更新紀錄而無完成證據
 - **THEN** 標進度未確認，不宣稱完成或未執行。
+
+### Requirement: Allow a person to change the question or leave
+當歷史經驗影響建議時，助手 SHALL 區分過去行為、明示決定、推論與目前意圖，交代關鍵依據、限制和能改變建議的反例。
+人可拒絕候選、另提目標、延後或退出。新指示在其適用範圍立即生效，MUST NOT 擅改歷史紀錄、擴權或將一次選擇永久化。
+
+#### Scenario: All the proposed alternatives share an unconfirmed goal
+- **WHEN** 人想判斷是否繼續擴充，助手給的三個方案都預設一定要擴充
+- **THEN** 指出共同假設，回到是否擴充的問題。比較維持現狀或先做小規模驗證的取捨，未選定前不代為啟動。不能以方案數證明選擇增加。
+
+#### Scenario: A person rejects the assistant's shortlist
+- **WHEN** 助手依既有作品推薦職業方向，使用者要求暫不定位，先試做另一種工作
+- **THEN** 改依新的問題處理可做部分，保留尚未決定的選項。無須先選原清單其中一項，不把試做視為承諾。
+
+#### Scenario: An old preference survives in a derived view
+- **WHEN** 人已明示撤回舊方向，接續時摘要、已接受的教訓或另一工具仍引用它
+- **THEN** 不再用舊方向替目前任務選路。指出已知受影響範圍和未核對處，分開處理建議停用、紀錄取代與實際回退，不假稱所有副本已更新。
+
+#### Scenario: A tool becomes unavailable during handoff
+- **WHEN** 人選擇停用可選工具或原模型不可用，但仍要求接續工作
+- **THEN** 在原授權內用可攜的目標、依據、限制與下一步接續。欠缺來源時列出受阻部分，不強制重啟舊工具、跨域讀取、降驗收或購買替代服務。
 
 ### Requirement: Selective closing with one shared collection
 triage SHALL 收集一次 session context 並對照相關已保存 baseline；只提有新增價值的 wrap/journal/handoff/lesson/decision 保存候選，計畫行 MUST 不增加確認停點。
