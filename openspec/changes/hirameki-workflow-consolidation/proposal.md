@@ -15,6 +15,7 @@ Hirameki 的 21 個指令讓使用者必須記住內部分工；lens、compose �
 - 使用共用能力契約及按需 reference，避免平行正文。保留來源文件位置，以連結與精簡索引呈現 trace，不新增每次必生的巨型 trace 文件。
 - 審查自動化止於候選檢查與具體提案；保存、規則修改、決策 lifecycle、部署仍各依授權處理。
 - 定義跨 agent 去重、候選審查狀態、部分寫入恢復、改善結果接回及可獨立使用的 dream-RSI 資料接口。
+- 在 G4／G5／G7 評估[人與 AI 共同成長](design.md#人與-ai-共同成長)。分開核對實際成果、系統後續行為、人的判斷與重新選擇的自由。沿用既有證據，允許沒有教學、沒有提案或無法判定效果。
 
 ## Capabilities
 
@@ -39,6 +40,8 @@ Hirameki 的 21 個指令讓使用者必須記住內部分工；lens、compose �
 無既有 OpenSpec capability。早期 decision-trace 設計仍是 baseline 證據；不可將本草案視為已取代發布版。
 
 ## Impact
+
+2027-01-01 的共同成長增補只界定怎麼評估及何時停止。它不新增入口、使用者檔案、背景蒐集或排程，不替其他專案更改執行方式。實作、資料取用與交付各依原本的授權。
 
 影響 commands/、skills/decision-trace/、codex/skills/hirameki/、相關 tests、README/使用說明及已有 consumer；實際修改清單由遷移盤點決定。hooks 必須列入相容檢查，但不因本案新增 hook。五入口不自動降低模型或增加委派。
 

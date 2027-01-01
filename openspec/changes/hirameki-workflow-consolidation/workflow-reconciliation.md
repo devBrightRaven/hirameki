@@ -1640,6 +1640,18 @@ spec 補遠端逾時 publication-unknown、候選 ID 查重與自然節點有界
 這些是設計證據，不是 adapter consumer、GitHub retry、常設排程或跨機驗收。
 G3/G4/G6 維持未完成；離線期間自動喚醒仍需排程裁定，不由本規格授權。
 
+## 共同成長的證據起點
+
+2027-01-01，依版本與已交付的比較結果解讀下方早期快照。[驗收順序](tasks.md#共同成長的驗收順序)仍在原任務清單。
+
+| 可回查的工作 | 已能支持的判斷 | 仍待驗證 |
+| --- | --- | --- |
+| [Hirameki #8](https://github.com/devBrightRaven/hirameki/pull/8)、[#9](https://github.com/devBrightRaven/hirameki/pull/9)與 [dotcodex #67](https://github.com/devBrightRaven/dotcodex/pull/67) | 2.4.0 版包含成功收尾後的選用契約，Codex 已有分級指引 | 分側載入、實際干擾和後續應用要看各自證據 |
+| [dotcodex #68](https://github.com/devBrightRaven/dotcodex/pull/68) | 一般收尾的單題對照從 11 次命令降到 0，明確 triage 另驗 | 不同快取的一次對照不能代表普遍節省或人的學習 |
+| [dotcodex #42](https://github.com/devBrightRaven/dotcodex/pull/42)、[#58](https://github.com/devBrightRaven/dotcodex/pull/58)與[明烏 #13](https://github.com/devBrightRaven/akegarasu-no-yume/issues/13) | 合成交換可排除未採用教訓的錯誤歸因，後續反思可保留未定 | 實際排程的隔離、收件覆蓋、評審參與及真實改善需分開核對 |
+
+這些既有紀錄不提供新一輪的執行授權。個人決策、專案原件與主機收據留在原授權範圍，未把歷史數字回填為新驗收。
+
 ## 2026-11-06 G5 規格與 G7 觀察設計（本機，未發布）
 
 design 與 session-continuity spec 補微學習的呈現時機、略過、來源、概念重用、

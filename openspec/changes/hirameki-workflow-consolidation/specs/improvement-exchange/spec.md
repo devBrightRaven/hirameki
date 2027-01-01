@@ -41,6 +41,49 @@ Auto Improve SHALL 按可核對的缺口和證據查重。同一缺口在證據�
 - **WHEN** dream-RSI 未安裝或未接通
 - **THEN** Hirameki 仍交付有來源候選，不阻塞 triage/tidy，不聲稱已交付實驗。
 
+### Requirement: Check the boundary of unattended evidence
+採認無人值守流程的結果前，整合者 SHALL 區分執行許可、隔離證據與本輪產物。
+原主責須能把執行版本、身分與允許的讀寫、工具及連線範圍對到同一環境的驗證結果。
+若宿主略過內建批准或沙箱，SHALL 要求可核對的外層限制與越界拒絕證據。
+工作目錄、提示詞、備份與成功退出碼 MUST NOT 單獨用作隔離證明。
+本契約不授予重跑、改權限、啟停服務或部署權。
+
+#### Scenario: A successful report lacks isolation evidence
+- **WHEN** 週報顯示完成，原主責只能提供工作目錄和文字限制，沒有該版本可核對的執行邊界
+- **THEN** 可以描述已收到的產物。無人值守放行保持 BLOCKED，指明缺少哪項證據，不據此重跑或擴大取用。獨立的已授權工作可繼續。
+
+#### Scenario: A controlled check contains a denied operation
+- **WHEN** 原主責在獲准的隔離副本驗證允許的合成輸入可處理，並測試觸及範圍外的合成目標
+- **THEN** 只有預期拒絕、目標前後一致且操作紀錄可對應同一環境時，才採認該項限制。未測的邊界仍未知。發生越界副作用判 FAIL，停止相依使用並保留反例。
+
+### Requirement: Account for missing inputs and reviewers
+流程回報 SHALL 從本次預期範圍核對到實際納入、完成、失敗、待決及未知，另列預期與實際參與的獨立評審。
+缺少分母時不得宣稱完整。比較時僅使用有對應證據的範圍，保留可用的部分結果。
+
+#### Scenario: The queue is empty after an input was held
+- **WHEN** 已入列項目全數完成，另一項輸入在準備階段需要人決定而未入列
+- **THEN** 分別回報已完成部分和未入列原因，整體覆蓋為部分。不得自動補答、把未入列解讀為沒有新材料，或重送已完成項。
+
+#### Scenario: Only one review returns
+- **WHEN** 工作原定兩位評審，只有一份可核對的判斷，整合器仍有產物
+- **THEN** 只採認一份意見，轉述與副本不增加人數。需雙方獨立審查才能放行的項目保持未通過。參與者不明時不推定人數。
+
+### Requirement: Distinguish a lesson citation from changed behavior
+比較跨任務效果時 SHALL 連結原觀察、適用條件、後續任務、實際採用或拒用、可核對的動作及結果。
+引用只證明可見，未搜尋到引用也不能證明未用。明烏的取用與結果、改善提案的實驗裁定沿用各自原契約，不改其欄位或把兩者互填。
+
+#### Scenario: A cited lesson was explicitly rejected
+- **WHEN** 報告引用舊教訓，但執行紀錄顯示適用條件已改變，當次明確拒用，改用另一方法通過驗收
+- **THEN** 分列曾取用、未採用與實際方法的結果。不得把成功歸給舊教訓，也不依單一例外自動撤銷原規則。若只有引用而無行動證據，採用狀態未知。
+
+#### Scenario: A recalled lesson adds work without changing the result
+- **WHEN** 兩組都先查同一來源並得出相同結果，有取用的一組另花了一次查詢
+- **THEN** 依證據報取用與額外成本，未觀察到這次行動的差異。沒有可比結果時效益仍未知，不因自報採用宣稱改善。
+
+#### Scenario: A correction changes verification but not the conclusion
+- **WHEN** 人指出兩份收據來自同一執行，後續任務可查到系統新增來源核對並排除副本，結論仍然相同
+- **THEN** 可報查核方式改變，分列是否避免誤判及所耗成本。若另有版本變動或同時使用其他建議，保留替代解釋，不歸功於未採用的教訓。
+
 ### Requirement: Experiment result links to tested revision
 結果 SHALL 記 experiment identity、proposal/source revision、method、baseline/control、outcome、evidence 與 limitations；接受、套用與驗證有效須分開。
 

@@ -30,6 +30,20 @@ progress; publication and goal creation do not complete H1–H6.
 - [ ] 在另獲授權的原生對話中逐側驗 SW06 的七個變體。確認靜默、分級、避免重講及主動提問不受限。應有機會但未展現的分支標 NOT-EXERCISED。SW08、AH09 兩分支的提案與回流驗收分開保留，不以新規格重判既有結果。
 - [ ] 核准部署後沿用 G7 觀察窗口。對照同類任務的完成品質、每件成功成本、重工與人工介入，另列學習占比、干擾回饋與後續獨立應用。缺樣本不判有效。
 
+### 共同成長的驗收順序
+
+接續上面兩項未完成工作。跨專案仍由 Hirameki [#1](https://github.com/devBrightRaven/hirameki/issues/1) 的整合主責彙整，沿用本檔。
+本批僅規劃、規格與靜態核對。未授權新試驗、觀測、聯絡、程式或設定變更、發布及部署。以下順序只約束相依項目。
+
+- [x] [共同成長設計](design.md#人與-ai-共同成長)與[既有證據對帳](workflow-reconciliation.md#共同成長的證據起點)。保留原 SW／AH 結果及範圍，以下驗收未因規格完成而通過。
+- [ ] **P0 · G4.1**　明烏排程原主責先對照實際入口和同版隔離證據。依[無人值守邊界](specs/improvement-exchange/spec.md#requirement-check-the-boundary-of-unattended-evidence)分側核對允許及拒絕案例。缺證據時只列待查項，不能由本單啟動排程。
+- [ ] **P0 · G4.2**　明烏與研究流程各由原主責核對[漏收與評審缺席](specs/improvement-exchange/spec.md#requirement-account-for-missing-inputs-and-reviewers)。先用合成回條區分未入列、部分完成與完整。可獨立於真實排程驗證。
+- [ ] **P1 · G4.3／H6**　整合主責沿用 SW08、AH12，對照引用、未採用、已採用但動作相同、查核方式改變四種證據。依[教訓與行為](specs/improvement-exchange/spec.md#requirement-distinguish-a-lesson-citation-from-changed-behavior)核對原任務與後續結果。真實回流另依原主責授權。
+- [ ] **P1 · G5.1／G7**　各宿主沿用 SW06，區分安靜與已選用提示。合成例只驗分類。若後續自然出現可比較機會，再依[判準的來源](specs/session-continuity/spec.md#requirement-attribute-the-use-of-a-judgment-to-its-source)核對人的運用與反例，不安排考試。
+- [ ] **P1 · G7.1／H5**　同一觀察窗口比較[驗收與人工負擔](specs/migration-and-acceptance/spec.md#requirement-compare-outcomes-without-shifting-the-burden)。成本改善、控制權或協作價值各自下結論，資料不足不延長窗口湊樣本。
+- [ ] **P2 · G7.2**　各宿主以方案共用未確認的前提、人改題、舊摘要仍流通和工具停用驗[重新選擇](specs/session-continuity/spec.md#requirement-allow-a-person-to-change-the-question-or-leave)。核對人能否維持現狀或改變方向，沿用原交接，分列能接續和無法核對的部分。
+- [ ] **P2 · G7.3**　整合主責依[雙向證據](specs/migration-and-acceptance/spec.md#requirement-require-evidence-in-both-directions-for-joint-growth)交付一個有界個案或明列未知，提出維持、縮小或撤回建議。原決策者保有最終選擇。
+
 ## Current checkpoint (2026-11-07)
 
 ### 本機續辦與外部等待分流（2026-11-08）
